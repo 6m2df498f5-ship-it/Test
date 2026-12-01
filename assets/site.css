@@ -255,12 +255,21 @@ footer{border-top:3px solid var(--orange);background:#fff;padding:50px 0 34px;fo
   .bezel{border-width:4px}
 }
 
+/* ---------- Flüssiges Scrollen (Lenis) & Parallaxe ---------- */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:clip}
+@keyframes slowzoom{from{scale:1.06}to{scale:1}}
+.hero-img,.page-hero .bezel>img{transform:none;animation:slowzoom 14s ease-out forwards}
+.parallax{top:-9%!important;bottom:auto!important;height:118%!important;translate:0 var(--py,0px);will-change:translate}
+@media (prefers-reduced-motion:reduce){.parallax{translate:none}.hero-img,.page-hero .bezel>img{animation:none}}
 /* ---------- Unterseiten ---------- */
 .menu a.active:not(.btn){color:var(--orange-deep)}
 .menu a.active:not(.btn)::after{content:"";display:block;height:2px;background:var(--orange);margin-top:3px;border-radius:2px}
 .page-hero{padding:96px 0 0}
 .page-hero .bezel{height:min(56vh,480px);min-height:360px}
-.page-hero .bezel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.05);animation:slowzoom 14s ease-out forwards}
+.page-hero .bezel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .page-hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,16,4,.45),rgba(28,16,4,.2) 35%,rgba(28,16,4,.88)),linear-gradient(90deg,rgba(28,16,4,.7),rgba(245,149,0,.16) 80%)}
 .page-hero .inner{position:absolute;left:0;right:0;bottom:0;padding:44px;z-index:1}
 .page-hero h1{color:#fff;font-size:clamp(40px,5.6vw,80px);margin-top:14px;max-width:900px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}

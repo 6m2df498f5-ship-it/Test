@@ -1,10 +1,19 @@
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Flüssiges Scrollen: gedämpftes Mausrad, Anker-Links gleiten weich (Touch bleibt nativ)
+let lenis=null;
+if(window.Lenis&&!reduce){lenis=new Lenis({lerp:.085,wheelMultiplier:.95,smoothWheel:true,anchors:{offset:-84},autoRaf:true});window.__lenis=lenis;}
+// Parallaxe: große Bilder bewegen sich leicht langsamer als die Seite
+const px=reduce?[]:$$('.hero-img,.page-hero .bezel>img,.feature .bezel.pic img,.slide>img');
+if(px.length){px.forEach(i=>i.classList.add('parallax'));let ticking=false;
+  const upd=()=>{ticking=false;const vh=innerHeight;px.forEach(i=>{const r=i.parentElement.getBoundingClientRect();if(r.bottom<-100||r.top>vh+100)return;
+    const c=(r.top+r.height/2-vh/2)/(vh/2+r.height/2);i.style.setProperty('--py',(c*-7).toFixed(2)+'%')})};
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();}
 const header=$('header'),burger=$('#burger');
 const onScroll=()=>header&&header.classList.toggle('scrolled',scrollY>20);addEventListener('scroll',onScroll,{passive:true});onScroll();
-if(burger){burger.addEventListener('click',()=>{const o=document.body.classList.toggle('nav-open');burger.setAttribute('aria-expanded',o)});
-$$('.menu a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('nav-open');burger.setAttribute('aria-expanded',false)}));}
+if(burger){burger.addEventListener('click',()=>{const o=document.body.classList.toggle('nav-open');burger.setAttribute('aria-expanded',o);if(lenis)o?lenis.stop():lenis.start()});
+$$('.menu a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('nav-open');burger.setAttribute('aria-expanded',false);if(lenis)lenis.start()}));}
 $$('.year').forEach(e=>e.textContent=new Date().getFullYear());
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
 $$('.reveal').forEach(el=>io.observe(el));
