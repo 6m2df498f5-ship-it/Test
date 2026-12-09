@@ -255,3 +255,5 @@ header.scrolled .topbar{height:0}
 @media (max-width:860px){.page section.page-hero:first-of-type{padding-top:88px}}
 a.press-card{transition:transform .25s,box-shadow .3s,border-color .25s}
 a.press-card:hover{transform:translateY(-3px);border-color:var(--green);box-shadow:0 30px 60px -40px rgba(20,60,20,.4)}
+.stars{color:#e0a800;font-size:18px;letter-spacing:3px;line-height:1}
+.quote.sample .ph-tag{background:#eef6e8;color:var(--green-deep)}
