@@ -5,7 +5,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lenis=null;
 if(window.Lenis&&!reduce){lenis=new Lenis({lerp:.085,wheelMultiplier:.95,smoothWheel:true,anchors:{offset:-84},autoRaf:true});window.__lenis=lenis;}
 // Parallaxe: große Bilder bewegen sich leicht langsamer als die Seite
-const px=reduce?[]:$$('.hero-img,.page-hero .bezel>img,.feature .bezel.pic img,.slide>img');
+const px=reduce?[]:$$('.hero-img,.job-banner>img,.page-hero .bezel>img,.feature .bezel.pic img,.slide>img');
 if(px.length){px.forEach(i=>i.classList.add('parallax'));let ticking=false;
   const upd=()=>{ticking=false;const vh=innerHeight;px.forEach(i=>{const r=i.parentElement.getBoundingClientRect();if(r.bottom<-100||r.top>vh+100)return;
     const c=(r.top+r.height/2-vh/2)/(vh/2+r.height/2);i.style.setProperty('--py',(c*-7).toFixed(2)+'%')})};
@@ -59,7 +59,7 @@ if(!reduce){
       else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};walk(el)};
   $$('.hero h1,.page-hero h1').forEach(h=>{split(h);requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.add('words-in')))});
   // Gruppen nacheinander einblenden (nur was beim Laden noch nicht sichtbar ist)
-  const groups=$$('.cards3,.team,.staff,.docs,.locs,#list,.flist,.langs,.kpi-band,.steps,.tiles,.slider');
+  const groups=$$('.svc-grid,.process,.trust-row,.cards3,.team,.staff,.docs,.locs,#list,.flist,.langs,.kpi-band,.steps,.tiles,.slider');
   const gio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const g=e.target;g.classList.add('st-in');gio.unobserve(g);setTimeout(()=>{g.classList.remove('stagger-ready','st-in');[...g.children].forEach(c=>c.style.transitionDelay='')},1700)}}),{threshold:.08,rootMargin:'0px 0px -6% 0px'});
   groups.forEach(g=>{if(g.getBoundingClientRect().top<innerHeight*.9)return;[...g.children].forEach((c,i)=>c.style.transitionDelay=Math.min(i,10)*70+'ms');g.classList.add('stagger-ready');gio.observe(g)});
   // Weicher Seitenwechsel bei internen Links
@@ -88,4 +88,12 @@ f.addEventListener('submit',e=>{e.preventDefault();const v=id=>f.querySelector(i
   if(miss.length||!f.querySelector('#f-ok').checked){note.classList.remove('ok');note.textContent='Bitte Name, Telefon und die Einwilligung ausfüllen.';return}
   const body=`Stelle: ${sel.value}\nName: ${v('#f-name')}\nTelefon: ${v('#f-tel')}\nE-Mail: ${v('#f-mail')}\nFrühester Start: ${v('#f-start')}\n\nErfahrung & Führerscheine:\n${v('#f-msg')}\n`;
   location.href='mailto:andersgmbh@t-online.de?subject='+encodeURIComponent('Bewerbung: '+sel.value)+'&body='+encodeURIComponent(body);
+  note.classList.add('ok');note.textContent='Ihr E-Mail-Programm wurde geöffnet – bitte dort auf „Senden“ klicken.'})})();
+// Anfrageformular (Startseite)
+(()=>{const f=document.getElementById('inquiryForm');if(!f)return;const note=document.getElementById('qNote'),v=id=>f.querySelector(id).value.trim();
+f.addEventListener('submit',e=>{e.preventDefault();const miss=['#q-name','#q-tel'].filter(id=>!v(id));f.querySelectorAll('input,textarea').forEach(i=>i.style.borderColor='');
+  miss.forEach(id=>f.querySelector(id).style.borderColor='#c0392b');
+  if(miss.length||!f.querySelector('#q-ok').checked){note.classList.remove('ok');note.textContent='Bitte Name, Telefon und die Einwilligung ausfüllen.';return}
+  const t=v('#q-type'),body=`Anfrage: ${t}\nName: ${v('#q-name')}\nTelefon: ${v('#q-tel')}\nE-Mail: ${v('#q-mail')}\nOrt der Baustelle: ${v('#q-ort')}\n\nNachricht:\n${v('#q-msg')}\n`;
+  location.href='mailto:andersgmbh@t-online.de?subject='+encodeURIComponent('Anfrage: '+t)+'&body='+encodeURIComponent(body);
   note.classList.add('ok');note.textContent='Ihr E-Mail-Programm wurde geöffnet – bitte dort auf „Senden“ klicken.'})})();
