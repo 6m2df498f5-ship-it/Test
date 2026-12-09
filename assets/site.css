@@ -255,6 +255,38 @@ footer{border-top:3px solid var(--orange);background:#fff;padding:50px 0 34px;fo
   .bezel{border-width:4px}
 }
 
+/* ---------- Bewegung: Seitenwechsel, gestaffeltes Einblenden, Rückmeldungen ---------- */
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+main{animation:pageIn .7s cubic-bezier(.2,.7,.2,1) both}
+html.is-leaving main,html.is-leaving footer{animation:none;opacity:0;transform:translateY(-10px);transition:opacity .28s ease,transform .28s ease}
+.page-loader{position:fixed;left:0;right:0;top:0;height:3px;z-index:90;pointer-events:none;background:var(--orange);transform:scaleX(0);transform-origin:left;opacity:0}
+html.is-leaving .page-loader{opacity:1;transition:transform 1.2s cubic-bezier(.1,.6,.2,1),opacity .2s;transform:scaleX(.85)}
+.scroll-progress{position:fixed;left:0;top:0;height:2px;width:100%;z-index:80;background:linear-gradient(90deg,var(--orange),#ffb547);transform:scaleX(var(--sp,0));transform-origin:left;pointer-events:none}
+header{transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s,border-color .3s}
+header.hide{transform:translateY(-100%)}
+/* Wörter der großen Überschriften */
+.w{display:inline;opacity:0;filter:blur(8px);transition:opacity .7s ease,filter .7s ease}
+.words-in .w{opacity:1;filter:none}
+.hero h1 .w,.page-hero h1 .w{color:inherit}
+/* Gestaffelte Gruppen */
+.stagger-ready.stagger-ready>*{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.stagger-ready.st-in.st-in>*{opacity:1;transform:none}
+/* Abschnitts-Labels: orange Linie wächst */
+.head .mono b{display:inline-block}
+.head .mono::before{content:"";display:inline-block;vertical-align:middle;width:0;height:2px;background:var(--orange);margin-right:0;transition:width .7s .15s cubic-bezier(.2,.7,.2,1),margin .7s .15s}
+.head.in .mono::before{width:26px;margin-right:10px}
+/* Rückmeldung beim Klicken */
+.btn,.pcard,.doc,.arrow-btn,.subnav a,.langs a,.flist a,.member,.form-link{transition:transform .18s ease,background .25s,box-shadow .3s,border-color .25s,color .25s}
+.btn:active,.arrow-btn:active,.subnav a:active{transform:scale(.96)}
+.pcard:active,.doc:active,.langs a:active,.flist a:active,.member:active{transform:scale(.985)}
+.doc.opened .tag,.langs a.opened span{background:var(--ink)!important;color:#fff!important}
+.flist a.opened span{color:var(--orange-deep)}
+@media (prefers-reduced-motion:reduce){
+  main{animation:none}.w{opacity:1;filter:none;transition:none}
+  .stagger-ready>*{opacity:1;transform:none;transition:none}
+  html.is-leaving main,html.is-leaving footer{opacity:1;transform:none}
+  header.hide{transform:none}.scroll-progress{display:none}
+}
 /* ---------- Flüssiges Scrollen (Lenis) & Parallaxe ---------- */
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}

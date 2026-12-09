@@ -12,7 +12,7 @@ if(px.length){px.forEach(i=>i.classList.add('parallax'));let ticking=false;
   addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();}
 const header=$('header'),burger=$('#burger');
 const onScroll=()=>header&&header.classList.toggle('scrolled',scrollY>20);addEventListener('scroll',onScroll,{passive:true});onScroll();
-if(burger){burger.addEventListener('click',()=>{const o=document.body.classList.toggle('nav-open');burger.setAttribute('aria-expanded',o);if(lenis)o?lenis.stop():lenis.start()});
+if(burger){burger.addEventListener('click',()=>{const o=document.body.classList.toggle('nav-open');burger.setAttribute('aria-expanded',o);if(lenis)o?lenis.stop():lenis.start();if(o&&header)header.classList.remove('hide')});
 $$('.menu a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('nav-open');burger.setAttribute('aria-expanded',false);if(lenis)lenis.start()}));}
 $$('.year').forEach(e=>e.textContent=new Date().getFullYear());
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
@@ -44,6 +44,35 @@ if(show){const slides=$$('.slide'),dots=$('#dots');let cur=0,timer;
     const d=dots.children[i];d.classList.remove('active');void d.offsetWidth;d.classList.add('active');
     countUp(slides[i].querySelector('[data-count]'));clearTimeout(timer);if(!reduce)timer=setTimeout(()=>go((cur+1)%slides.length),6000)}
   const sio=new IntersectionObserver(es=>{if(es[0].isIntersecting){go(cur);sio.disconnect()}},{threshold:.4});sio.observe(show);}
+// ---------- Bewegung ----------
+if(!reduce){
+  // Fortschrittsbalken + Kopfzeile beim Scrollen
+  const bar=document.createElement('div');bar.className='scroll-progress';document.body.appendChild(bar);
+  const loader=document.createElement('div');loader.className='page-loader';document.body.appendChild(loader);
+  let lastY=scrollY,hTick=false;
+  const onS=()=>{hTick=false;const max=document.documentElement.scrollHeight-innerHeight;bar.style.setProperty('--sp',max>0?(scrollY/max).toFixed(4):0);
+    if(header&&!document.body.classList.contains('nav-open')){const y=scrollY;if(y>260&&y>lastY+4)header.classList.add('hide');else if(y<lastY-4||y<120)header.classList.remove('hide');lastY=y}};
+  addEventListener('scroll',()=>{if(!hTick){hTick=true;requestAnimationFrame(onS)}},{passive:true});onS();
+  // Große Überschriften: Wort für Wort
+  const split=el=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const parts=c.textContent.split(/(\s+)/);const f=document.createDocumentFragment();
+      parts.forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}const sp=document.createElement('span');sp.className='w';sp.style.transitionDelay=(i++*70+120)+'ms';sp.textContent=t;f.appendChild(sp)});c.replaceWith(f)}
+      else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};walk(el)};
+  $$('.hero h1,.page-hero h1').forEach(h=>{split(h);requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.add('words-in')))});
+  // Gruppen nacheinander einblenden (nur was beim Laden noch nicht sichtbar ist)
+  const groups=$$('.cards3,.team,.staff,.docs,.locs,#list,.flist,.langs,.kpi-band,.steps,.tiles,.slider');
+  const gio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const g=e.target;g.classList.add('st-in');gio.unobserve(g);setTimeout(()=>{g.classList.remove('stagger-ready','st-in');[...g.children].forEach(c=>c.style.transitionDelay='')},1700)}}),{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+  groups.forEach(g=>{if(g.getBoundingClientRect().top<innerHeight*.9)return;[...g.children].forEach((c,i)=>c.style.transitionDelay=Math.min(i,10)*70+'ms');g.classList.add('stagger-ready');gio.observe(g)});
+  // Weicher Seitenwechsel bei internen Links
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    const href=a.getAttribute('href');if(a.target==='_blank'||!/\.html(#.*)?$/.test(href))return;
+    const url=new URL(href,location.href);if(url.pathname===location.pathname)return;
+    e.preventDefault();document.documentElement.classList.add('is-leaving');setTimeout(()=>{location.href=url.href},300)});
+  addEventListener('pageshow',e=>{document.documentElement.classList.remove('is-leaving');if(e.persisted&&window.__lenis)window.__lenis.start()});
+}
+// Rückmeldung bei Dokument-Links (öffnen in neuem Fenster)
+document.addEventListener('click',e=>{const a=e.target.closest('a.doc[target=_blank],.langs a,.flist a[target=_blank]');if(!a)return;
+  const t=a.querySelector('.tag')||a.querySelector('span');if(!t)return;if(!t.dataset.orig)t.dataset.orig=t.textContent;a.classList.add('opened');t.textContent='Geöffnet ✓';
+  clearTimeout(a._ot);a._ot=setTimeout(()=>{a.classList.remove('opened');t.textContent=t.dataset.orig},1800)});
 // Inhaltsverzeichnis hervorheben
 const toc=$$('.toc a');
 if(toc.length){const map=new Map(toc.map(a=>[a.getAttribute('href').slice(1),a]));
