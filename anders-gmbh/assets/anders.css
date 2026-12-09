@@ -1,0 +1,106 @@
+/* Anders GmbH – Ergänzungen zum Grunddesign (helle Grüntöne) */
+.logo-mark{font-size:18px}
+.pill{font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--green-soft);color:var(--green-deep);padding:3px 7px;border-radius:999px;margin-left:6px;vertical-align:2px}
+/* Helle, grünliche Abdunkelung statt fast schwarzer Flächen */
+.hero .shade{background:linear-gradient(180deg,rgba(14,42,20,.5),rgba(14,42,20,.06) 42%,rgba(14,42,20,.66)),linear-gradient(90deg,rgba(14,42,20,.5),rgba(143,209,117,.08) 75%)}
+.slide .shade{background:linear-gradient(180deg,rgba(14,42,20,.66),rgba(14,42,20,.22) 50%,rgba(14,42,20,.8)),linear-gradient(90deg,transparent 50%,rgba(143,209,117,.2))}
+.card::after{background:linear-gradient(180deg,rgba(14,42,20,.08) 30%,rgba(14,42,20,.84))}
+.card img{filter:saturate(.9)}
+.hero h1 span{color:#c6efae}
+#kiesgrube{background:linear-gradient(180deg,var(--bg),var(--green-soft) 22%,var(--green-soft) 78%,var(--bg));padding-bottom:120px}
+#unternehmen{padding-top:20px}
+.cta .bezel{background:radial-gradient(90% 120% at 100% 0%,#eefae4,transparent 60%),linear-gradient(120deg,#bfe7a8,#dcf3cc)}
+
+/* Stellen-Teaser */
+.jobs{display:grid;border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:18px 4px;border-bottom:1px solid var(--line);transition:padding .25s,background .25s}
+.job b{color:var(--ink);font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.25}
+.job span{grid-column:1;font-size:13px;color:var(--dim)}
+.job i{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;color:var(--green-deep);transition:transform .25s}
+.job:hover{padding-left:12px;background:var(--panel-2)}
+.job:hover i{transform:translate(2px,-2px)}
+
+/* Presse */
+.press{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.press-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px;display:flex;flex-direction:column;gap:12px}
+.press-card h3{font-size:26px}
+.press-card p{font-size:15.5px;flex:1}
+.press-card .go{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);border-bottom:2px solid var(--green);padding-bottom:3px;align-self:flex-start}
+.press-card.fact{background:var(--green-soft);border-color:transparent}
+.press-card.fact h3{color:var(--ink)}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.quote{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px;display:flex;flex-direction:column;gap:22px;margin:0}
+.quote blockquote{font-family:var(--serif);font-size:21px;line-height:1.35;color:var(--ink);flex:1}
+.quote figcaption b{display:block;color:var(--ink);font-weight:600;font-size:14.5px}
+.quote figcaption span{font-size:13px;color:var(--dim)}
+.quote.review{background:var(--ink);border-color:var(--ink);transition:transform .25s}
+.quote.review blockquote,.quote.review figcaption b{color:#fff}
+.quote.review .mono{color:var(--green)}
+.quote.review:hover{transform:translateY(-3px)}
+/* Platzhalter deutlich kennzeichnen – vor Livegang ersetzen oder entfernen */
+.ph{border:2px dashed rgba(60,122,46,.45);background:repeating-linear-gradient(135deg,#fff 0 14px,#f6fbf2 14px 28px)}
+.ph-tag{position:absolute;top:14px;right:14px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:#fff4c2;color:#7a5b00;padding:4px 8px;border-radius:4px}
+
+/* Kontakt-Zeile */
+.locs small a{color:var(--text);font-weight:400;display:inline}
+.locs small a:hover{color:var(--green-deep)}
+
+/* Karriere-Seite */
+.job-full{background:#fff;border:1px solid var(--line);border-radius:22px;padding:48px;scroll-margin-top:100px}
+.job-full+.job-full{margin-top:12px}
+.job-full h2{font-size:clamp(30px,3.2vw,44px);margin:12px 0 10px}
+.job-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.job-meta span{font-size:12.5px;font-weight:500;padding:7px 13px;border-radius:999px;background:var(--green-soft);color:#2f5f25}
+.job-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.job-cols h3{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green-deep);margin-bottom:12px}
+.job-cols ul{list-style:none;display:grid;gap:9px}
+.job-cols li{position:relative;padding-left:22px;font-size:15.5px;line-height:1.5}
+.job-cols li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(143,209,117,.2)}
+.job-full .actions{margin-top:30px;display:flex;gap:10px;flex-wrap:wrap}
+
+.apply{display:grid;grid-template-columns:.8fr 1.2fr;gap:12px;align-items:stretch}
+.apply .side{background:var(--green-soft);border-radius:22px;padding:44px;display:flex;flex-direction:column;gap:16px}
+.apply .side h2{font-size:clamp(30px,3.2vw,44px)}
+.apply .side ol{margin-left:20px;display:grid;gap:8px}
+.apply form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:grid;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:10px;padding:13px 14px;transition:border-color .2s,box-shadow .2s;width:100%}
+.field textarea{min-height:130px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--green-deep);box-shadow:0 0 0 4px rgba(143,209,117,.25)}
+.check{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;font-size:14px}
+.check input{margin-top:4px;accent-color:var(--green-deep);width:18px;height:18px;flex:none}
+.check a{color:var(--green-deep);text-decoration:underline}
+.apply form .btn{border:0;cursor:pointer;justify-self:start}
+.form-note{grid-column:1/-1;font-size:13.5px;color:var(--dim)}
+.form-note.ok{color:var(--green-deep);font-weight:600}
+
+@media (max-width:1000px){
+  .press,.quotes{grid-template-columns:1fr 1fr}
+  .job-cols{grid-template-columns:1fr 1fr}
+  .apply{grid-template-columns:1fr}
+}
+@media (max-width:860px){.menu .pill{display:none}}
+@media (max-width:600px){
+  .press,.quotes,.job-cols{grid-template-columns:1fr}
+  .press-card,.quote{padding:26px}
+  .job-full,.apply .side,.apply form{padding:26px}
+  .apply form{grid-template-columns:1fr}
+}
+
+/* Chronik */
+.chronik{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px 34px 30px}
+.timeline{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px;position:relative}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--green-soft)}
+.timeline li{position:relative;padding:30px 24px 0 0}
+.timeline li::before{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px rgba(143,209,117,.22)}
+.timeline b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;color:var(--ink);line-height:1;margin-bottom:8px}
+.timeline span{font-size:14.5px}
+@media (max-width:860px){
+  .timeline{grid-template-columns:1fr;gap:22px}
+  .timeline::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .timeline li{padding:0 0 0 38px}
+}
+.ph-inline{background:#fff4c2;color:#7a5b00;padding:2px 6px;border-radius:4px;font-size:.92em}
+.page-hero.plain .bezel{background:radial-gradient(80% 140% at 100% 0%,#eefae4,transparent 60%),linear-gradient(120deg,#bfe7a8,#dcf3cc)}
