@@ -59,7 +59,7 @@ if(!reduce){
       else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};walk(el)};
   $$('.hero h1,.page-hero h1').forEach(h=>{split(h);requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.add('words-in')))});
   // Gruppen nacheinander einblenden (nur was beim Laden noch nicht sichtbar ist)
-  const groups=$$('.svc-grid,.process,.trust-row,.cards3,.team,.staff,.docs,.locs,#list,.flist,.langs,.kpi-band,.steps,.tiles,.slider');
+  const groups=$$('.svc-grid,.process,.cards3,.team,.staff,.docs,.locs,#list,.flist,.langs,.kpi-band,.steps,.tiles,.slider');
   const gio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const g=e.target;g.classList.add('st-in');gio.unobserve(g);setTimeout(()=>{g.classList.remove('stagger-ready','st-in');[...g.children].forEach(c=>c.style.transitionDelay='')},1700)}}),{threshold:.08,rootMargin:'0px 0px -6% 0px'});
   groups.forEach(g=>{if(g.getBoundingClientRect().top<innerHeight*.9)return;[...g.children].forEach((c,i)=>c.style.transitionDelay=Math.min(i,10)*70+'ms');g.classList.add('stagger-ready');gio.observe(g)});
   // Weicher Seitenwechsel bei internen Links
